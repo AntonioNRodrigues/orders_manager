@@ -1,8 +1,8 @@
 package com.manager.orders.models.entities;
 
+import jakarta.persistence.*;
 import org.springframework.data.annotation.CreatedDate;
 
-import javax.persistence.*;
 import java.time.Instant;
 
 @Entity

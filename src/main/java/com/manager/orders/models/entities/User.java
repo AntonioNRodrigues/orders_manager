@@ -1,6 +1,6 @@
 package com.manager.orders.models.entities;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "my_user")
@@ -18,7 +18,7 @@ public class User {
     }
 
     public User(String email, String name) {
-        this.name= name;
+        this.name = name;
         this.email = email;
     }
 

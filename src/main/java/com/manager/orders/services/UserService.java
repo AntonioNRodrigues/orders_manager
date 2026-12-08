@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class UserService {
@@ -33,6 +34,7 @@ public class UserService {
         return null;
     }
 
+    @Transactional
     public boolean deleteUser(String email) {
         boolean actionReturn = false;
         User user = userRepository.getUserByEmail(email);
@@ -43,6 +45,7 @@ public class UserService {
         return actionReturn;
     }
 
+    @Transactional
     public UserDto updateUser(UserDto userDto) {
         User user = userRepository.getUserByEmail(userDto.getEmail());
         if (user != null) {
@@ -54,6 +57,7 @@ public class UserService {
         }
     }
 
+    @Transactional
     public UserDto addUser(UserDto userDto) {
         User user = userRepository.save(userConverter.dtoToEntity(userDto));
         return userConverter.entityToDto(user);

@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -46,6 +47,7 @@ public class OrderService {
         return order.map(orderConverter::entityToDto).orElse(null);
     }
 
+    @Transactional
     public boolean deleteOrder(Long id) {
         boolean actionReturn = false;
         Optional<Order> order = orderRepository.findById(id);
@@ -56,6 +58,7 @@ public class OrderService {
         return actionReturn;
     }
 
+    @Transactional
     public OrderDto updateOrder(OrderDto orderDto) {
         Optional<Order> order = orderRepository.findById(orderDto.getOrderId());
         if (order.isPresent()) {
@@ -68,6 +71,7 @@ public class OrderService {
 
     }
 
+    @Transactional
     public OrderDto addOrder(OrderDto orderDto) {
         Order order = orderConverter.dtoToEntity(orderDto);
         User user = userRepository.getUserByEmail(orderDto.getUserEmail());
@@ -80,20 +84,12 @@ public class OrderService {
     }
 
     private void satisfyOrder(Order order) {
-        Optional<StockMovement> stockMovement = stockMovementRepository.getLastStockMovement(order.getItem().getId());
-
-        if (stockMovement.isPresent()){
-
-        }
-
-
-        Stock stock = stockRepository.findByItem(order.getItem());
-        if (stock.getCurrentStock() - order.getQuantity() >= 0) {
-            order.setState(Boolean.TRUE);
-            stock.setCurrentStock(stock.getCurrentStock() - order.getQuantity());
-        }
-
-
+        Integer requestedQuantity = order.getQuantity();
+        boolean canSatisfy = stockMovementRepository.findFirstByItemIdOrderByCreationDateDesc(order.getItem().getId())
+                .map(StockMovement::getQuantity)
+                .filter(quantity -> requestedQuantity != null && quantity != null && quantity >= requestedQuantity)
+                .isPresent();
+        order.setState(canSatisfy);
     }
 
 
