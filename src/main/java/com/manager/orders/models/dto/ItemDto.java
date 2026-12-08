@@ -12,7 +12,8 @@ public class ItemDto implements Serializable {
     private final Long itemId;
 
     public ItemDto(String name, Long itemId) {
-        this.name = name; this.itemId = itemId;
+        this.name = name;
+        this.itemId = itemId;
     }
 
     public String getName() {

@@ -1,6 +1,6 @@
 package com.manager.orders.models.entities;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "item")

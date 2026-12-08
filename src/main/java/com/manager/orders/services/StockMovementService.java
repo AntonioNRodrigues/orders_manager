@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -32,6 +33,7 @@ public class StockMovementService {
         return stockMovement.map(stockMovementConverter::entityToDto).orElse(null);
     }
 
+    @Transactional
     public boolean deleteStockMovement(Long id) {
         boolean actionReturn = false;
         Optional<StockMovement> stockMovement = stockMovementRepository.findById(id);
@@ -43,6 +45,7 @@ public class StockMovementService {
         return actionReturn;
     }
 
+    @Transactional
     public StockMovementDto updateStockMovement(StockMovementDto stockMovementDto) {
         Optional<StockMovement> stockMovement = stockMovementRepository.findById(stockMovementDto.getStockMovementId());
         if (stockMovement.isPresent()) {
